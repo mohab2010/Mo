@@ -1,1 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>مهاب | القرآن الكريم</title>
+
+  <meta name="theme-color" content="#087f5b">
+  <meta name="description"
+        content="مهاب - القرآن الكريم ومواقيت الصلاة والتلاوات">
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f8f6;
+      color: #12372b;
+      transition: .3s;
+    }
+
+    body.dark {
+      background: #0c1512;
+      color: #f1f7f4;
+    }
+
+    header {
+      background: linear-gradient(135deg, #056b4d, #0ba873);
+      color: white;
+      padding: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px #0003;
+    }
+
+    .header {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      opacity: .85;
+      margin-top: 4px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      background: #ffffff22;
+      color: white;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px 15px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #073f30, #0a9166);
+      color: white;
+      border-radius: 25px;
+      padding: 30px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px #087f5b22;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      line-height: 1.8;
+      opacity: .9;
+    }
+
+    .location {
+      display: inline-block;
+      background: #ffffff22;
+      padding: 7px 12px;
+      border-radius: 50px;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dfebe6;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 5px 20px #00000009;
+    }
+
+    .dark .card {
+      background: #14211c;
+      border-color: #263831;
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+    }
+
+    .prayers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .prayer {
+      border: 1px solid #dfe9e5;
+      border-radius: 15px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .dark .prayer {
+      border-color: #263831;
+    }
+
+    .prayer-name {
+      color: #71827b;
+      font-size: 13px;
+    }
+
+    .prayer-time {
+      font-size: 21px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .next {
+      border: 2px solid #087f5b;
+      background: #087f5b10;
+      margin-top: 12px;
+      padding: 13px;
+      text-align: center;
+      border-radius: 15px;
+    }
+
+    .next strong {
+      color: #087f5b;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid #dce7e2;
+      background: white;
+      color: #12372b;
+      font-family: inherit;
+    }
+
+    .dark select,
+    .dark input {
+      background: #182821;
+      color: white;
+      border-color: #30453c;
+    }
+
+    .primary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: #087f5b;
+      color: white;
+      font-size: 16px;
+    }
+
+    .secondary {
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: #087f5b15;
+      color: #087f5b;
+    }
+
+    .search {
+      margin-top: 5px;
+    }
+
+    .surahs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .surah {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: white;
+      border: 1px solid #dfebe6;
+      border-radius: 16px;
+      text-align: right;
+    }
+
+    .dark .surah {
+      background: #14211c;
+      border-color: #263831;
+      color: white;
+    }
+
+    .number {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #087f5b15;
+      color: #087f5b;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .surah-name {
+      font-weight: bold;
+    }
+
+    .surah-info {
+      font-size: 11px;
+      color: #7a8983;
+      margin-top: 4px;
+    }
+
+    .reader {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .reader.active {
+      display: block;
+    }
+
+    .ayah {
+      font-family: "Traditional Arabic", Tahoma, serif;
+      font-size: 25px;
+      line-height: 2.2;
+      padding: 15px 5px;
+      border-bottom: 1px solid #dfe9e5;
+    }
+
+    .ayah-number {
+      color: #b78a32;
+      font-size: 15px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 25px;
+      color: #71827b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #71827b;
+      font-size: 13px;
+    }
+
+    .settings {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      z-index: 100;
+      align-items: flex-end;
+    }
+
+    .settings.show {
+      display: flex;
+    }
+
+    .settings-box {
+      background: white;
+      color: #12372b;
+      width: 100%;
+      max-width: 700px;
+      margin: auto;
+      padding: 22px;
+      border-radius: 25px 25px 0 0;
+    }
+
+    .dark .settings-box {
+      background: #14211c;
+      color: white;
+    }
+
+    .close {
+      float: left;
+      background: none;
+      font-size: 25px;
+      color: #777;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    @media(max-width:800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prayers {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:480px) {
+      .surahs {
+        grid-template-columns: 1fr;
+      }
+
+      .ayah {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header">
+
+    <div>
+      <div class="logo">مهاب</div>
+      <div class="subtitle">
+        القرآن الكريم • التلاوات • مواقيت الصلاة
+      </div>
+    </div>
+
+    <div>
+      <button class="icon" onclick="toggleDark()">🌙</button>
+      <button class="icon" onclick="openSettings()">⚙️</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <h1>
+    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+  </h1>
+
+  <p>
+    منصة مهاب للقرآن الكريم والتلاوات ومواقيت الصلاة.
+  </p>
+
+  <div class="location" id="location">
+    📍 جاري تحديد المنطقة...
+  </div>
+
+</section>
+
+
+<div class="grid">
+
+<!-- الصلاة -->
+
+<section class="card">
+
+<h2>🕌 مواقيت الصلاة</h2>
+
+<div id="date">
+  جاري تحميل التاريخ...
+</div>
+
+<br>
+
+<div class="prayers" id="prayers">
+
+  <div class="loading">
+    جاري تحميل المواقيت...
+  </div>
+
+</div>
+
+<div class="next" id="next">
+  جاري حساب الصلاة القادمة...
+</div>
+
+</section>
+
+
+<!-- القراء -->
+
+<section class="card">
+
+<h2>🎙️ القراء</h2>
+
+<label>
+  اختر القارئ
+</label>
+
+<select id="reciter">
+  <option>جاري تحميل القراء...</option>
+</select>
+
+
+<label>
+  اختر السورة
+</label>
+
+<select id="reciterSurah"></select>
+
+<button class="primary" onclick="playSurah()">
+  ▶ تشغيل التلاوة
+</button>
+
+<div id="audio"></div>
+
+</section>
+
+</div>
+
+
+<!-- القرآن -->
+
+<section class="card" style="margin-top:15px">
+
+<h2>📖 القرآن الكريم</h2>
+
+<input
+  id="search"
+  placeholder="🔎 ابحث عن سورة..."
+  oninput="showSurahs()"
+>
+
+<div class="surahs" id="surahs"></div>
+
+</section>
+
+
+<!-- القراءة -->
+
+<section class="card reader" id="reader">
+
+<div class="row">
+
+<button
+  class="secondary"
+  onclick="closeReader()">
+  ← السور
+</button>
+
+<h2 id="readerTitle"></h2>
+
+</div>
+
+<div id="ayahs"></div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+مهاب © جميع الحقوق محفوظة
+
+</footer>
+
+
+<!-- الإعدادات -->
+
+<div class="settings" id="settings">
+
+<div class="settings-box">
+
+<button class="close" onclick="closeSettings()">×</button>
+
+<h2>⚙️ إعدادات مهاب</h2>
+
+<br>
+
+<label>المدينة</label>
+
+<input
+  id="city"
+  placeholder="مثال: الدوحة"
+>
+
+
+<label>الدولة</label>
+
+<input
+  id="country"
+  placeholder="مثال: Qatar"
+>
+
+
+<label>
+طريقة حساب الصلاة
+</label>
+
+<select id="method">
+
+<option value="10">
+قطر
+</option>
+
+<option value="5">
+الهيئة المصرية العامة للمساحة
+</option>
+
+<option value="4">
+أم القرى - مكة
+</option>
+
+<option value="3">
+رابطة العالم الإسلامي
+</option>
+
+<option value="2">
+ISNA
+</option>
+
+<option value="8">
+منطقة الخليج
+</option>
+
+<option value="9">
+الكويت
+</option>
+
+<option value="16">
+دبي
+</option>
+
+<option value="13">
+تركيا
+</option>
+
+</select>
+
+
+<div class="row">
+
+<button
+  class="primary"
+  onclick="saveSettings()">
+  حفظ
+</button>
+
+<button
+  class="secondary"
+  onclick="useLocation()">
+  📍 موقعي
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const prayerAPI =
+"https://api.aladhan.com/v1";
+
+const quranAPI =
+"https://api.alquran.cloud/v1";
+
+const mp3API =
+"https://www.mp3quran.net/api/v3";
+
+
+const surahNames = [
+
+"الفاتحة","البقرة","آل عمران","النساء",
+"المائدة","الأنعام","الأعراف","الأنفال",
+"التوبة","يونس","هود","يوسف",
+"الرعد","إبراهيم","الحجر","النحل",
+"الإسراء","الكهف","مريم","طه",
+"الأنبياء","الحج","المؤمنون","النور",
+"الفرقان","الشعراء","النمل","القصص",
+"العنكبوت","الروم","لقمان","السجدة",
+"الأحزاب","سبأ","فاطر","يس",
+"الصافات","ص","الزمر","غافر",
+"فصلت","الشورى","الزخرف","الدخان",
+"الجاثية","الأحقاف","محمد","الفتح",
+"الحجرات","ق","الذاريات","الطور",
+"النجم","القمر","الرحمن","الواقعة",
+"الحديد","المجادلة","الحشر","الممتحنة",
+"الصف","الجمعة","المنافقون","التغابن",
+"الطلاق","التحريم","الملك","القلم",
+"الحاقة","المعارج","نوح","الجن",
+"المزمل","المدثر","القيامة","الإنسان",
+"المرسلات","النبأ","النازعات","عبس",
+"التكوير","الانفطار","المطففين","الانشقاق",
+"البروج","الطارق","الأعلى","الغاشية",
+"الفجر","البلد","الشمس","الليل",
+"الضحى","الشرح","التين","العلق",
+"القدر","البينة","الزلزلة","العاديات",
+"القارعة","التكاثر","العصر","الهمزة",
+"الفيل","قريش","الماعون","الكوثر",
+"الكافرون","النصر","المسد","الإخلاص",
+"الفلق","الناس"
+
+];
+
+
+let settings =
+JSON.parse(
+localStorage.getItem("mohabSettings")
+) || {
+
+  city:"Doha",
+  country:"Qatar",
+  method:"10"
+
+};
+
+
+let reciters = [];
+
+
+function init() {
+
+  document.getElementById("city").value =
+    settings.city;
+
+  document.getElementById("country").value =
+    settings.country;
+
+  document.getElementById("method").value =
+    settings.method;
+
+  showSurahs();
+
+  loadPrayerTimes();
+
+  loadReciters();
+
+  loadReciterSurahs();
+
+}
+
+
+init();
+
+
+/* القرآن */
+
+function showSurahs() {
+
+  const search =
+    document.getElementById("search").value.trim();
+
+  const container =
+    document.getElementById("surahs");
+
+  container.innerHTML = "";
+
+  surahNames.forEach((name,index)=>{
+
+    if(search && !name.includes(search))
+      return;
+
+    const button =
+      document.createElement("button");
+
+    button.className="surah";
+
+    button.innerHTML = `
+
+      <span class="number">
+        ${index+1}
+      </span>
+
+      <span>
+        <div class="surah-name">
+          سورة ${name}
+        </div>
+
+        <div class="surah-info">
+          اضغط لقراءة السورة
+        </div>
+      </span>
+
+    `;
+
+    button.onclick =
+      ()=>openSurah(index+1,name);
+
+    container.appendChild(button);
+
+  });
+
+}
+
+
+async function openSurah(id,name) {
+
+  document
+    .getElementById("reader")
+    .classList.add("active");
+
+  document
+    .getElementById("readerTitle")
+    .textContent =
+    "سورة " + name;
+
+  document
+    .getElementById("ayahs")
+    .innerHTML =
+    '<div class="loading">جاري تحميل السورة...</div>';
+
+  try {
+
+    const response =
+      await fetch(
+        `${quranAPI}/surah/${id}/quran-uthmani`
+      );
+
+    const data =
+      await response.json();
+
+    let html = "";
+
+    data.data.ayahs.forEach(ayah=>{
+
+      html += `
+
+      <div class="ayah">
+
+        ${ayah.text}
+
+        <span class="ayah-number">
+          ﴿${ayah.numberInSurah}﴾
+        </span>
+
+      </div>
+
+      `;
+
+    });
+
+    document.getElementById("ayahs")
+      .innerHTML = html;
+
+    document
+      .getElementById("reader")
+      .scrollIntoView({
+        behavior:"smooth"
+      });
+
+  }
+
+  catch {
+
+    document.getElementById("ayahs")
+      .innerHTML =
+      "<p>حدث خطأ في تحميل السورة.</p>";
+
+  }
+
+}
+
+
+function closeReader() {
+
+  document
+    .getElementById("reader")
+    .classList.remove("active");
+
+}
+
+
+/* مواقيت الصلاة */
+
+async function loadPrayerTimes() {
+
+  try {
+
+    const city =
+      encodeURIComponent(settings.city);
+
+    const country =
+      encodeURIComponent(settings.country);
+
+    const today =
+      new Date();
+
+    const date =
+      today.getDate() + "-" +
+      (today.getMonth()+1) + "-" +
+      today.getFullYear();
+
+    const url =
+      `${prayerAPI}/timingsByCity/${date}` +
+      `?city=${city}` +
+      `&country=${country}` +
+      `&method=${settings.method}`;
+
+    const response =
+      await fetch(url);
+
+    const result =
+      await response.json();
+
+    const t =
+      result.data.timings;
+
+    const prayers = [
+
+      ["Fajr","الفجر"],
+      ["Sunrise","الشروق"],
+      ["Dhuhr","الظهر"],
+      ["Asr","العصر"],
+      ["Maghrib","المغرب"],
+      ["Isha","العشاء"]
+
+    ];
+
+    document.getElementById("prayers")
+      .innerHTML = "";
+
+    prayers.forEach(p=>{
+
+      document.getElementById("prayers")
+        .innerHTML += `
+
+        <div class="prayer">
+
+          <div class="prayer-name">
+            ${p[1]}
+          </div>
+
+          <div class="prayer-time">
+            ${formatTime(t[p[0]])}
+          </div>
+
+        </div>
+
+        `;
+
+    });
+
+
+    document.getElementById("location")
+      .textContent =
+      `📍 ${settings.city}، ${settings.country}`;
+
+    document.getElementById("date")
+      .textContent =
+      result.data.date.readable;
+
+    calculateNext(t);
+
+  }
+
+  catch(error) {
+
+    document.getElementById("prayers")
+      .innerHTML =
+      `<div class="loading">
+        تعذر تحميل المواقيت.
+      </div>`;
+
+  }
+
+}
+
+
+function formatTime(time) {
+
+  if(!time)
+    return "--";
+
+  let [h,m] =
+    time.split(":").map(Number);
+
+  const period =
+    h >= 12 ? "م" : "ص";
+
+  h =
+    h % 12 || 12;
+
+  return `${h}:${String(m).padStart(2,"0")} ${period}`;
+
+}
+
+
+function calculateNext(t) {
+
+  const list = [
+
+    ["Fajr","الفجر"],
+    ["Dhuhr","الظهر"],
+    ["Asr","العصر"],
+    ["Maghrib","المغرب"],
+    ["Isha","العشاء"]
+
+  ];
+
+  const now =
+    new Date();
+
+  const current =
+    now.getHours()*60 +
+    now.getMinutes();
+
+  let next = null;
+
+  for(const p of list) {
+
+    const [h,m] =
+      t[p[0]].split(":").map(Number);
+
+    const minutes =
+      h*60+m;
+
+    if(minutes > current) {
+
+      next = {
+        name:p[1],
+        time:minutes
+      };
+
+      break;
+
+    }
+
+  }
+
+  if(!next) {
+
+    next = {
+      name:"الفجر",
+      time:
+        Number(t.Fajr.split(":")[0])*60 +
+        Number(t.Fajr.split(":")[1])
+    };
+
+  }
+
+  let difference =
+    next.time-current;
+
+  if(difference < 0)
+    difference += 1440;
+
+  const hours =
+    Math.floor(difference/60);
+
+  const minutes =
+    difference%60;
+
+  document.getElementById("next")
+    .innerHTML = `
+
+      الصلاة القادمة:
+
+      <strong>
+        ${next.name}
+      </strong>
+
+      <br>
+
+      متبقي تقريبًا
+      ${hours} ساعة
+      و
+      ${minutes} دقيقة
+
+    `;
+
+}
+
+
+/* القراء */
+
+async function loadReciters() {
+
+  try {
+
+    const response =
+      await fetch(
+        `${mp3API}/reciters?language=ar`
+      );
+
+    const data =
+      await response.json();
+
+    reciters =
+      data.reciters || [];
+
+    const select =
+      document.getElementById("reciter");
+
+    select.innerHTML = "";
+
+    reciters.forEach((r,index)=>{
+
+      r.moshaf.forEach((m,mIndex)=>{
+
+        const option =
+          document.createElement("option");
+
+        option.value =
+          `${index}|${mIndex}`;
+
+        option.textContent =
+          `${r.name} — ${m.name}`;
+
+        select.appendChild(option);
+
+      });
+
+    });
+
+  }
+
+  catch {
+
+    document.getElementById("reciter")
+      .innerHTML =
+      "<option>تعذر تحميل القراء</option>";
+
+  }
+
+}
+
+
+function loadReciterSurahs() {
+
+  const select =
+    document.getElementById("reciterSurah");
+
+  select.innerHTML = "";
+
+  surahNames.forEach((name,index)=>{
+
+    const option =
+      document.createElement("option");
+
+    option.value =
+      index+1;
+
+    option.textContent =
+      `${index+1}. سورة ${name}`;
+
+    select.appendChild(option);
+
+  });
+
+}
+
+
+function playSurah() {
+
+  const value =
+    document.getElementById("reciter").value;
+
+  if(!value)
+    return;
+
+  const [rIndex,mIndex] =
+    value.split("|");
+
+  const reciter =
+    reciters[rIndex];
+
+  const moshaf =
+    reciter.moshaf[mIndex];
+
+  const surah =
+    document.getElementById("reciterSurah")
+      .value;
+
+  const url =
+    moshaf.server +
+    String(surah).padStart(3,"0") +
+    ".mp3";
+
+  document.getElementById("audio")
+    .innerHTML = `
+
+      <audio controls autoplay>
+
+        <source
+          src="${url}"
+          type="audio/mpeg"
+        >
+
+      </audio>
+
+      <p>
+        القارئ:
+        ${reciter.name}
+      </p>
+
+    `;
+
+}
+
+
+/* الإعدادات */
+
+function openSettings() {
+
+  document
+    .getElementById("settings")
+    .classList.add("show");
+
+}
+
+
+function closeSettings() {
+
+  document
+    .getElementById("settings")
+    .classList.remove("show");
+
+}
+
+
+function saveSettings() {
+
+  settings = {
+
+    city:
+      document.getElementById("city").value ||
+      "Doha",
+
+    country:
+      document.getElementById("country").value ||
+      "Qatar",
+
+    method:
+      document.getElementById("method").value
+
+  };
+
+  localStorage.setItem(
+    "mohabSettings",
+    JSON.stringify(settings)
+  );
+
+  closeSettings();
+
+  loadPrayerTimes();
+
+}
+
+
+function useLocation() {
+
+  if(!navigator.geolocation) {
+
+    alert(
+      "جهازك لا يدعم تحديد الموقع."
+    );
+
+    return;
+
+  }
+
+  navigator.geolocation.getCurrentPosition(
+
+    position=>{
+
+      const lat =
+        position.coords.latitude;
+
+      const lon =
+        position.coords.longitude;
+
+      loadPrayerByLocation(lat,lon);
+
+      closeSettings();
+
+    },
+
+    ()=>{
+      alert(
+        "اسمح للموقع باستخدام موقع جهازك."
+      );
+    }
+
+  );
+
+}
+
+
+async function loadPrayerByLocation(lat,lon) {
+
+  try {
+
+    const response =
+      await fetch(
+        `${prayerAPI}/timings?latitude=${lat}`+
+        `&longitude=${lon}`+
+        `&method=${settings.method}`
+      );
+
+    const result =
+      await response.json();
+
+    const t =
+      result.data.timings;
+
+    const prayers = [
+
+      ["Fajr","الفجر"],
+      ["Sunrise","الشروق"],
+      ["Dhuhr","الظهر"],
+      ["Asr","العصر"],
+      ["Maghrib","المغرب"],
+      ["Isha","العشاء"]
+
+    ];
+
+    document.getElementById("prayers")
+      .innerHTML = "";
+
+    prayers.forEach(p=>{
+
+      document.getElementById("prayers")
+        .innerHTML += `
+
+        <div class="prayer">
+
+          <div class="prayer-name">
+            ${p[1]}
+          </div>
+
+          <div class="prayer-time">
+            ${formatTime(t[p[0]])}
+          </div>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("location")
+      .textContent =
+      "📍 تم استخدام موقع جهازك";
+
+    calculateNext(t);
+
+  }
+
+  catch {
+
+    alert(
+      "تعذر الحصول على مواقيت موقعك."
+    );
+
+  }
+
+}
+
+
+/* الوضع الليلي */
+
+function toggleDark() {
+
+  document.body
+    .classList.toggle("dark");
+
+  localStorage.setItem(
+    "mohabDark",
+    document.body.classList.contains("dark")
+  );
+
+}
+
+
+if(
+  localStorage.getItem("mohabDark") === "true"
+) {
+
+  document.body.classList.add("dark");
+
+}
+
+
+/* تحديث تلقائي كل دقيقة */
+
+setInterval(
+  loadPrayerTimes,
+  60000
+);
+
+
+/* PWA */
+
+if("serviceWorker" in navigator) {
+
+  navigator.serviceWorker.register(
+    "sw.js"
+  );
+
+}
+
+</script>
+
+</body>
+</html>{
+  "name": "مهاب - القرآن الكريم",
+  "short_name": "مهاب",
+  "description": "القرآن الكريم والتلاوات ومواقيت الصلاة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f6",
+  "theme_color": "#087f5b",
+  "orientation": "portrait"
+}const CACHE_NAME = "mohab-quran-v1";
+
+const FILES = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
+
+self.addEventListener("install", event => {
+
+  event.waitUntil(
+
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES))
+
+  );
+
+  self.skipWaiting();
+
+});
+
+
+self.addEventListener("activate", event => {
+
+  event.waitUntil(
+    self.clients.claim()
+  );
+
+});
+
+
+self.addEventListener("fetch", event => {
+
+  if (event.request.method !== "GET")
+    return;
+
+  event.respondWith(
+
+    caches.match(event.request)
+      .then(cached => {
+
+        return cached ||
+               fetch(event.request);
+
+      })
+
+  );
+
+});
